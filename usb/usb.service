@@ -33,8 +33,6 @@ Requires=systemrw.mount data.mount
 DefaultDependencies=no
 
 [Service]
-User=system
-Group=system
 Type=oneshot
 Environment="adbd_params=0 y"
 RemainAfterExit=yes
