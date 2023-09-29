@@ -1,8 +1,6 @@
 #!/bin/sh
 #
 # Copyright (c) 2012-2015, 2018-2021, The Linux Foundation. All rights reserved.
-# Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved.
-# SPDX-License-Identifier: BSD-3-Clause-Clear
 
 # Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are met:
@@ -25,6 +23,10 @@
 # ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 # SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+#
+# Changes from Qualcomm Innovation Center are provided under the following license:
+# Copyright (c) 2022-2023 Qualcomm Innovation Center, Inc. All rights reserved.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
 
 # Starts the USB Android Gadget.
 export KERNEL=`uname -r`
@@ -127,6 +129,11 @@ case "$1" in
 		mkdir functions/hid.usb0
 		mkdir functions/ccid.ccid
 		mkdir functions/acm.0
+		mkdir functions/mdm_data.nmea
+		echo 1 > functions/mdm_data.nmea/in_ep
+		echo 1 > functions/mdm_data.nmea/out_ep
+		echo 1 > functions/mdm_data.nmea/int_ep
+
 
 		kernel_version=${KERNEL%%.*}
 		if [ "$kernel_version" -ge "5" ]; then
