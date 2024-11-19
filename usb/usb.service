@@ -29,9 +29,12 @@
 SourcePath=/sbin/start_usb
 Description=usb Service
 After=sysinit.target start_stop_ipa_fws.service etc.mount pcie.service
+Requires=systemrw.mount data.mount
 DefaultDependencies=no
 
 [Service]
+User=system
+Group=system
 Type=oneshot
 Environment="adbd_params=0 y"
 RemainAfterExit=yes
